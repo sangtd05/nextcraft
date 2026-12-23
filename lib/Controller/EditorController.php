@@ -96,7 +96,7 @@ class EditorController extends Controller {
 		Util::addScript(Application::APP_ID, 'nextcraft-editor');
 		Util::addStyle(Application::APP_ID, 'editor');
 
-		$fullscreen = (string)$this->request->getParam('fullscreen', '') !== '';
+		$fullscreen = (string)$this->request->getParam('fullscreen', '1') !== '0';
 		$response = new TemplateResponse(Application::APP_ID, 'editor', [
 			'title' => $file !== null ? $file['name'] . ' – ' . $meta['name'] : $meta['name'],
 		], $fullscreen ? TemplateResponse::RENDER_AS_BASE : TemplateResponse::RENDER_AS_USER);

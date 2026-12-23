@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 – unreleased
+
+- The editor page is fullscreen by default (no Nextcloud header or navigation); `?fullscreen=0` keeps the Nextcloud layout.
+- ArtCraft Launcher removed.
+
 ## 0.2.0 – unreleased
 
 - MaterialCraft (`.mcraft`, `.mcmat`).
