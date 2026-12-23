@@ -15,9 +15,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -39,7 +39,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_ENV"
           echo "Built NextCraft $version from $GITHUB_SHA"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nextcraft-${{ env.version }}-${{ github.sha }}
           path: |
@@ -48,7 +48,7 @@ jobs:
 
       - name: Publish release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.version }}
           name: NextCraft ${{ env.version }}
