@@ -9,6 +9,7 @@ return [
 		['name' => 'prefs#set', 'url' => '/prefs', 'verb' => 'POST'],
 		['name' => 'admin#status', 'url' => '/admin/status', 'verb' => 'GET'],
 		['name' => 'admin#install', 'url' => '/admin/apps/{app}', 'verb' => 'POST'],
+		['name' => 'admin#selfUpdate', 'url' => '/admin/self-update', 'verb' => 'POST'],
 		['name' => 'admin#remove', 'url' => '/admin/apps/{app}', 'verb' => 'DELETE'],
 		['name' => 'admin#settings', 'url' => '/admin/settings', 'verb' => 'POST'],
 	],

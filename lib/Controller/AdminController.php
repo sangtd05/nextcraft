@@ -8,6 +8,7 @@ use OCA\NextCraft\AppInfo\Application;
 use OCA\NextCraft\Service\CatalogService;
 use OCA\NextCraft\Service\InstallService;
 use OCA\NextCraft\Service\ReleaseService;
+use OCA\NextCraft\Service\SelfUpdateService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
@@ -21,6 +22,7 @@ class AdminController extends Controller {
 		private CatalogService $catalog,
 		private InstallService $installer,
 		private ReleaseService $releases,
+		private SelfUpdateService $selfUpdate,
 		private IAppConfig $appConfig,
 	) {
 		parent::__construct(Application::APP_ID, $request);
@@ -49,7 +51,17 @@ class AdminController extends Controller {
 				'error' => $error,
 			];
 		}
-		return new JSONResponse(['apps' => $apps, 'settings' => $this->readSettings()]);
+		return new JSONResponse(['apps' => $apps, 'self' => $this->selfUpdate->state($check), 'settings' => $this->readSettings()]);
+	}
+
+	public function selfUpdate(): JSONResponse {
+		@set_time_limit(0);
+		ignore_user_abort(true);
+		try {
+			return new JSONResponse($this->selfUpdate->update());
+		} catch (\Throwable $e) {
+			return new JSONResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+		}
 	}
 
 	public function install(string $app, bool $rollback = false): JSONResponse {

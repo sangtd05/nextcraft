@@ -31,6 +31,23 @@ async function refresh(check = false) {
 	render()
 }
 
+async function updateSelf() {
+	busy.add('__self')
+	render()
+	try {
+		const { data } = await axios.post(url('/self-update'))
+		showSuccess(data.updated
+			? t('nextcraft', 'NextCraft updated to {version}', { version: data.to })
+			: t('nextcraft', 'NextCraft is already up to date'))
+		await refresh(true)
+	} catch (error) {
+		showError(error.response?.data?.error ?? error.message)
+	} finally {
+		busy.delete('__self')
+		render()
+	}
+}
+
 async function act(id, request, done) {
 	busy.add(id)
 	render()
@@ -94,11 +111,25 @@ function appRow(id, app) {
 
 function render() {
 	const s = state.settings
+	const self = state.self ?? { installed: '', latest: null, available: false, error: null }
 	const liveInput = h('input', { type: 'text', value: s.liveServer ?? '', placeholder: 'wss://example.com/nextcraft-live/', class: 'nextcraft-admin__wide' })
 	const tokenInput = h('input', { type: 'password', placeholder: s.githubToken ? t('nextcraft', 'A token is set') : 'github_pat_…', autocomplete: 'off', class: 'nextcraft-admin__wide' })
 	root.replaceChildren(
 		h('h2', {}, t('nextcraft', 'NextCraft')),
 		h('p', { class: 'settings-hint' }, t('nextcraft', 'Craft apps run in the browser on this Nextcloud’s own address. Each one is downloaded from its official GitHub release and checked against the release checksums.')),
+		h('h3', {}, t('nextcraft', 'NextCraft itself')),
+		h('p', {},
+			t('nextcraft', 'Installed version: {version}', { version: self.installed }),
+			' ',
+			self.error
+				? h('span', { class: 'nextcraft-admin__error' }, self.error)
+				: (self.available
+					? t('nextcraft', 'Update available: {version}', { version: self.latest })
+					: (self.latest ? t('nextcraft', 'Up to date') : '')),
+			' ',
+			busy.has('__self')
+				? h('span', { class: 'icon-loading-small' })
+				: self.available && h('button', { class: 'primary', onclick: updateSelf }, t('nextcraft', 'Update NextCraft'))),
 		h('div', { class: 'nextcraft-admin__toolbar' },
 			h('button', { onclick: () => refresh(true) }, t('nextcraft', 'Check for updates')),
 			h('button', { onclick: () => installAll(false) }, t('nextcraft', 'Install all')),

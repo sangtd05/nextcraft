@@ -1,0 +1,60 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' appinfo/info.xml | head -1)
+          test -n "$version"
+          rm -rf dist && mkdir -p dist/nextcraft
+          tar --exclude='*.map' -cf - appinfo lib templates css img js craft/.htaccess LICENSE README.md \
+            | tar -xf - -C dist/nextcraft
+          tar -C dist -czf dist/nextcraft.tar.gz nextcraft
+          (cd dist && sha256sum nextcraft.tar.gz > SHA256SUMS.txt)
+          echo "version=$version" >> "$GITHUB_ENV"
+          echo "Built NextCraft $version from $GITHUB_SHA"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextcraft-${{ env.version }}-${{ github.sha }}
+          path: |
+            dist/nextcraft.tar.gz
+            dist/SHA256SUMS.txt
+
+      - name: Publish release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.version }}
+          name: NextCraft ${{ env.version }}
+          body: Build from ${{ github.sha }}.
+          prerelease: false
+          overwrite_files: true
+          files: |
+            dist/nextcraft.tar.gz
+            dist/SHA256SUMS.txt

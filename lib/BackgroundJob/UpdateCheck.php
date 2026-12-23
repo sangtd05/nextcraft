@@ -8,6 +8,7 @@ use OCA\NextCraft\AppInfo\Application;
 use OCA\NextCraft\Service\CatalogService;
 use OCA\NextCraft\Service\InstallService;
 use OCA\NextCraft\Service\ReleaseService;
+use OCA\NextCraft\Service\SelfUpdateService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
 use OCP\IAppConfig;
@@ -25,6 +26,7 @@ class UpdateCheck extends TimedJob {
 		private CatalogService $catalog,
 		private InstallService $installer,
 		private ReleaseService $releases,
+		private SelfUpdateService $selfUpdate,
 		private IAppConfig $appConfig,
 		private IGroupManager $groupManager,
 		private INotificationManager $notifications,
@@ -67,6 +69,29 @@ class UpdateCheck extends TimedJob {
 			}
 		}
 		$this->appConfig->setValueArray(Application::APP_ID, 'notified', $notified);
+
+		try {
+			$self = $this->selfUpdate->state(true);
+		} catch (\Throwable $e) {
+			$this->logger->info('NextCraft self-update check failed: ' . $e->getMessage());
+			return;
+		}
+		if (!$self['available']) {
+			return;
+		}
+		if ($auto) {
+			try {
+				$this->selfUpdate->update();
+			} catch (\Throwable $e) {
+				$this->logger->warning('NextCraft self-update failed: ' . $e->getMessage());
+			}
+			return;
+		}
+		if (($notified['__nextcraft'] ?? null) !== $self['latest']) {
+			$this->notifyAdmins('NextCraft', (string)$self['latest']);
+			$notified['__nextcraft'] = $self['latest'];
+			$this->appConfig->setValueArray(Application::APP_ID, 'notified', $notified);
+		}
 	}
 
 	private function notifyAdmins(string $name, string $version): void {
