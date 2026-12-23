@@ -7,7 +7,6 @@ Goal: list NextCraft on [apps.nextcloud.com](https://apps.nextcloud.com), so adm
 | Step | Status |
 |---|---|
 | Move Craft builds out of the app folder (integrity check) | **To do: blocker** |
-| Neutral launcher label in the app menu | To decide |
 | Release packaging (tarball with built `js/`) | To do |
 | Signing certificate | To do (needs GameDirection's GitHub account) |
 | Register app on apps.nextcloud.com | To do |
@@ -26,14 +25,7 @@ Fix: keep the Craft builds outside the app folder and serve them from there.
 - `RestoreApps` repair step: no longer needed for upgrades (app data survives them); keep it for a missing-folder repair.
 - Measure first-load time of the large builds (LightCraft ≈ 70 MB, PhotoCraft ≈ 50 MB) through PHP versus static serving. Browsers cache them afterwards.
 
-## 2. Branding
-
-The app-menu entry is labelled **ArtCraft Launcher**, and the launcher shows storytold's logo. storytold's repo states its brand assets (`docs/brand/`) are trademarks, not MIT/Apache. For the public listing:
-
-- label the menu entry neutrally (e.g. "Craft Launcher"), or ask storytold for permission;
-- the launcher stays an optional, separately built add-on (`launcher/` submodule), not part of the store package.
-
-## 3. Signing certificate (one time)
+## 2. Signing certificate (one time)
 
 ```sh
 openssl req -nodes -newkey rsa:4096 -keyout nextcraft.key -out nextcraft.csr -subj "/CN=nextcraft"
@@ -42,18 +34,18 @@ openssl req -nodes -newkey rsa:4096 -keyout nextcraft.key -out nextcraft.csr -su
 - Open a PR adding `nextcraft.csr` to https://github.com/nextcloud/app-certificate-requests. Nextcloud replies with `nextcraft.crt`, usually within a few days.
 - Keep `nextcraft.key` private: never commit it; store it in `pass` or a password manager.
 
-## 4. Register the app (one time)
+## 3. Register the app (one time)
 
 On https://apps.nextcloud.com (sign in with GitHub as GameDirection) ▸ **Register app**:
 
 - Certificate: contents of `nextcraft.crt`.
 - Signature: `echo -n "nextcraft" | openssl dgst -sha512 -sign nextcraft.key | openssl base64`
 
-## 5. Each release
+## 4. Each release
 
 1. Bump `<version>` in `appinfo/info.xml` and update `CHANGELOG.md`.
 2. `npm ci && npm run build`.
-3. Build the tarball: top-level folder `nextcraft/`, containing `appinfo lib templates css img js LICENSE README.md CHANGELOG.md`. No `src/`, `node_modules/`, source maps, `launcher/` or `deploy/`.
+3. Build the tarball: top-level folder `nextcraft/`, containing `appinfo lib templates css img js LICENSE README.md CHANGELOG.md`. No `src/`, `node_modules/`, source maps or `deploy/`.
 4. Sign the code inside the app (creates `appinfo/signature.json`):
    `occ integrity:sign-app --path=<unpacked nextcraft/> --privateKey=nextcraft.key --certificate=nextcraft.crt`
    Then repack the tarball.

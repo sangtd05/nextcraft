@@ -36,7 +36,7 @@ function openBuiltin(node) {
 }
 
 function openInCraft(app, node) {
-	const url = generateUrl('/apps/nextcraft/edit/{app}', { app }) + '?path=' + encodeURIComponent(node.path)
+	const url = generateUrl('/apps/nextcraft/edit/{app}', { app }) + '?fullscreen=1&path=' + encodeURIComponent(node.path)
 	window.open(url, '_blank', 'noopener')
 }
 

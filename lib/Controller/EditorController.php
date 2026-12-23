@@ -76,7 +76,7 @@ class EditorController extends Controller {
 			];
 		}
 
-		// Editing a file belongs to Files in the app menu (NextCraft's own entry is the launcher).
+		// Editing a file belongs to Files in the app menu.
 		$this->navigation->setActiveEntry('files');
 		$entry = $this->installer->installed()[$app];
 		$version = $entry['version'];
@@ -96,9 +96,10 @@ class EditorController extends Controller {
 		Util::addScript(Application::APP_ID, 'nextcraft-editor');
 		Util::addStyle(Application::APP_ID, 'editor');
 
+		$fullscreen = (string)$this->request->getParam('fullscreen', '') !== '';
 		$response = new TemplateResponse(Application::APP_ID, 'editor', [
 			'title' => $file !== null ? $file['name'] . ' – ' . $meta['name'] : $meta['name'],
-		]);
+		], $fullscreen ? TemplateResponse::RENDER_AS_BASE : TemplateResponse::RENDER_AS_USER);
 		$csp = new ContentSecurityPolicy();
 		$csp->addAllowedFrameDomain("'self'");
 		$response->setContentSecurityPolicy($csp);

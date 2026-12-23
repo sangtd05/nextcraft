@@ -47,15 +47,6 @@ The Craft apps are developed by storytold (https://github.com/storytold) and are
 		<command>OCA\NextCraft\Command\Update</command>
 		<command>OCA\NextCraft\Command\Remove</command>
 	</commands>
-	<navigations>
-		<navigation>
-			<id>nextcraft</id>
-			<name>ArtCraft Launcher</name>
-			<route>nextcraft.launcher.show</route>
-			<icon>app.svg</icon>
-			<order>1000</order>
-		</navigation>
-	</navigations>
 	<settings>
 		<admin>OCA\NextCraft\Settings\Admin</admin>
 		<admin-section>OCA\NextCraft\Settings\Section</admin-section>

@@ -12,6 +12,19 @@
 	margin: 0 !important;
 }
 
+body.layout-base {
+	overflow: hidden;
+}
+
+body.layout-base #content {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+body.layout-base #nextcraft-editor {
+	inset: 0;
+}
+
 .nextcraft-editor__frame {
 	display: block;
 	width: 100%;

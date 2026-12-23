@@ -18,14 +18,6 @@ Open and edit your Nextcloud files in the open-source [Craft apps](https://githu
 
 ![MaterialCraft's Open dialog offering From Nextcloud or From this device](docs/screenshots/open-from-nextcloud.png)
 
-**ArtCraft Launcher (optional).** The whole suite on one page; **Open** starts the app in NextCraft:
-
-![The launcher: every Craft app with an Open button pointing at NextCraft](docs/screenshots/launcher.png)
-
-It sits at the end of Nextcloud's app menu:
-
-![ArtCraft Launcher in the Nextcloud app menu](docs/screenshots/app-menu.png)
-
 **Live sessions (FigCraft)** through a self-hosted `figcraft-server` on your Nextcloud's address:
 
 ![FigCraft's live session panel with edit and view links](docs/screenshots/figcraft-live-session.png)
@@ -43,17 +35,6 @@ deploy/install.sh --path /var/www/nextcloud   # or Nextcloud on this machine
 The script builds the front end (with local Node ≥ 20, or in a `node:22-alpine` container), copies the app into the writable apps folder, enables it and installs every Craft app. Options: `--apps "wordcraft gridcraft"`, `--apps none`, `--user <web server user>`, `--skip-build`. Re-run it to upgrade NextCraft; installed Craft apps are kept.
 
 To try it on a few accounts first: `occ app:enable nextcraft --groups admin`.
-
-## ArtCraft Launcher (optional)
-
-`launcher/` is a git submodule: GameDirection's self-maintained build of the ArtCraft Launcher ([Gamedirection/craft-launcher](https://github.com/Gamedirection/craft-launcher), branch `NextCraft`). It is not an official storytold release. Installed, it appears as **ArtCraft Launcher** at the end of Nextcloud's app menu: the whole Craft suite on one page, where **Open** starts each installed app in NextCraft (apps that aren't installed keep their download links). NextCraft works without it.
-
-```sh
-git submodule update --init launcher
-deploy/install-launcher.sh --docker nextcloud      # or --path /var/www/nextcloud
-```
-
-It needs Docker for the Rust/WebAssembly build. To update, pull the submodule (`git submodule update --remote launcher`) and run the script again. Launcher builds are never replaced by `occ nextcraft:update` or the update check.
 
 ## Managing the Craft apps
 
@@ -102,4 +83,4 @@ npm test           # unit tests (vitest)
 
 NextCraft © 2026 GameDirection, licensed under AGPL-3.0-or-later (see `LICENSE`).
 
-The Craft apps and the ArtCraft Launcher are © storytold and contributors (MIT / Apache-2.0). NextCraft downloads the apps from their official releases at install time and does not distribute them; the launcher submodule is GameDirection's fork with a small patch (see its `NEXTCRAFT.md`). NextCraft is not affiliated with or endorsed by storytold.
+The Craft apps are © storytold and contributors (MIT / Apache-2.0). NextCraft downloads the apps from their official releases at install time and does not distribute them. NextCraft is not affiliated with or endorsed by storytold.
