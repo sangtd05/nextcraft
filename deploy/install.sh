@@ -40,7 +40,7 @@ fi
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/nextcraft"
-tar --exclude='*.map' -cf - appinfo lib templates css img js craft/.htaccess LICENSE README.md CHANGELOG.md 2>/dev/null \
+tar --exclude='*.map' -cf - appinfo lib templates css img js craft/.htaccess LICENSE README.md 2>/dev/null \
     | tar -xf - -C "$stage/nextcraft"
 
 occ() {

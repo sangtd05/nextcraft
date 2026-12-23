@@ -43,9 +43,9 @@ On https://apps.nextcloud.com (sign in with GitHub as GameDirection) ▸ **Regis
 
 ## 4. Each release
 
-1. Bump `<version>` in `appinfo/info.xml` and update `CHANGELOG.md`.
+1. Bump `<version>` in `appinfo/info.xml`.
 2. `npm ci && npm run build`.
-3. Build the tarball: top-level folder `nextcraft/`, containing `appinfo lib templates css img js LICENSE README.md CHANGELOG.md`. No `src/`, `node_modules/`, source maps or `deploy/`.
+3. Build the tarball: top-level folder `nextcraft/`, containing `appinfo lib templates css img js LICENSE README.md`. No `src/`, `node_modules/`, source maps or `deploy/`.
 4. Sign the code inside the app (creates `appinfo/signature.json`):
    `occ integrity:sign-app --path=<unpacked nextcraft/> --privateKey=nextcraft.key --certificate=nextcraft.crt`
    Then repack the tarball.
