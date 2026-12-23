@@ -13,14 +13,14 @@
 - Admins install and update the apps from the official releases (checksums verified) with one click or `occ nextcraft:update`.
 
 The Craft apps are developed by storytold (https://github.com/storytold) and are downloaded from their GitHub releases when you install them; NextCraft does not bundle them.]]></description>
-	<version>0.2.2</version>
+	<version>0.2.3</version>
 	<licence>agpl</licence>
-	<author mail="alex@gamedirection.net" homepage="https://github.com/Gamedirection">GameDirection</author>
+	<author homepage="https://github.com/sangtd05">sangtd05</author>
 	<namespace>NextCraft</namespace>
 	<category>office</category>
 	<category>multimedia</category>
-	<bugs>https://github.com/Gamedirection/nextcraft/issues</bugs>
-	<repository type="git">https://github.com/Gamedirection/nextcraft</repository>
+	<bugs>https://github.com/sangtd05/nextcraft/issues</bugs>
+	<repository type="git">https://github.com/sangtd05/nextcraft</repository>
 	<dependencies>
 		<php min-version="8.2"/>
 		<lib>zip</lib>

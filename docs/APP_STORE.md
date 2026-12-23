@@ -8,7 +8,7 @@ Goal: list NextCraft on [apps.nextcloud.com](https://apps.nextcloud.com), so adm
 |---|---|
 | Move Craft builds out of the app folder (integrity check) | **To do: blocker** |
 | Release packaging (tarball with built `js/`) | To do |
-| Signing certificate | To do (needs GameDirection's GitHub account) |
+| Signing certificate | To do (needs sangtd05's GitHub account) |
 | Register app on apps.nextcloud.com | To do |
 | First signed release (v0.2.0) | To do |
 
@@ -36,7 +36,7 @@ openssl req -nodes -newkey rsa:4096 -keyout nextcraft.key -out nextcraft.csr -su
 
 ## 3. Register the app (one time)
 
-On https://apps.nextcloud.com (sign in with GitHub as GameDirection) ▸ **Register app**:
+On https://apps.nextcloud.com (sign in with GitHub as sangtd05) ▸ **Register app**:
 
 - Certificate: contents of `nextcraft.crt`.
 - Signature: `echo -n "nextcraft" | openssl dgst -sha512 -sign nextcraft.key | openssl base64`
@@ -50,7 +50,7 @@ On https://apps.nextcloud.com (sign in with GitHub as GameDirection) ▸ **Regis
    `occ integrity:sign-app --path=<unpacked nextcraft/> --privateKey=nextcraft.key --certificate=nextcraft.crt`
    Then repack the tarball.
 5. Sign the tarball: `openssl dgst -sha512 -sign nextcraft.key nextcraft-<v>.tar.gz | openssl base64`
-6. Attach the tarball to a GitHub release `v<version>` on Gamedirection/nextcraft.
+6. Attach the tarball to a GitHub release `v<version>` on sangtd05/nextcraft.
 7. On apps.nextcloud.com ▸ **Upload release**: the tarball's download URL plus the signature from step 5.
 
 These steps can be scripted (`deploy/release.sh`) and run from GitHub Actions with the key as a repository secret.

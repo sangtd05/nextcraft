@@ -52,4 +52,4 @@ deploy/install.sh --path /var/www/nextcloud   # or Nextcloud installed on this m
 
 ## License
 
-AGPL-3.0-or-later, see `LICENSE`. NextCraft is by GameDirection; the Craft apps are by storytold and contributors (MIT / Apache-2.0).
+AGPL-3.0-or-later, see `LICENSE`. NextCraft is by GameDirection; this fork is maintained by [sangtd05](https://github.com/sangtd05). The Craft apps are by storytold and contributors (MIT / Apache-2.0).

@@ -37,9 +37,9 @@
     "vite": "^7.3.8",
     "vitest": "^4.1.12"
   },
-  "author": "GameDirection <alex@gamedirection.net>",
+  "author": "sangtd05",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Gamedirection/nextcraft.git"
+    "url": "https://github.com/sangtd05/nextcraft.git"
   }
 }
